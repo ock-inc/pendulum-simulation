@@ -13,11 +13,7 @@ class EulerSolver(AbsSolver):
         time_step: float,
         input_vec: np.ndarray,
     ) -> np.ndarray:
-        """Estimate the state at the end of one time step using Euler's method."""
-
-        derivatives = self.derivative(
-            start_time,
-            start_values,
-            input_vec,
+        """Advance the state by `time_step`, holding `input_vec` constant."""
+        return start_values + time_step * self.derivative(
+            start_time, start_values, input_vec
         )
-        return start_values + time_step * derivatives
