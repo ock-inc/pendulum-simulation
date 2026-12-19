@@ -17,7 +17,7 @@ class AbsState(ABC):
         """Normalise all angle fields to the range [-pi, pi)."""
         for name in self.ANGLE_FIELDS:
             angle = getattr(self, name)
-            object.__setattr__(self, name, angle % (2 * np.pi) - np.pi)
+            object.__setattr__(self, name, (angle + np.pi) % (2 * np.pi) - np.pi)
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
